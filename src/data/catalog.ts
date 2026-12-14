@@ -28,6 +28,8 @@ export interface Chassis {
   maxSlotWidth: number; // max. Slotbreite je GPU
   supportsPassive: boolean;
   psuW: number; // nutzbare Netzteilleistung (redundant)
+  heightU: number; // Höheneinheiten im 19"-Rack (Tower mit Rack-Kit)
+  weightKg: number; // ohne GPUs
   basePowerW: number; // CPU, RAM, Lüfter, Storage
   cpu: string;
   ramGb: number;
@@ -45,10 +47,12 @@ export const GPUS: Gpu[] = [
 ];
 
 export const CHASSIS: Chassis[] = [
-  { id: "ws-tower", name: "GPUPERF Workstation Tower", formFactor: "Tower", maxGpus: 2, maxSlotWidth: 3, supportsPassive: false, psuW: 1600, basePowerW: 350, cpu: "AMD Ryzen Threadripper 7960X (24C)", ramGb: 128, priceEur: 4200 },
-  { id: "rack-2u", name: "GPUPERF 2U Inference Node", formFactor: "2U Rack", maxGpus: 4, maxSlotWidth: 2, supportsPassive: true, psuW: 2400, basePowerW: 450, cpu: "AMD EPYC 9354 (32C)", ramGb: 256, priceEur: 7900 },
-  { id: "rack-4u", name: "GPUPERF 4U Training Node", formFactor: "4U Rack", maxGpus: 8, maxSlotWidth: 2, supportsPassive: true, psuW: 4800, basePowerW: 700, cpu: "2× AMD EPYC 9454 (48C)", ramGb: 1024, priceEur: 16500 },
+  { id: "ws-tower", name: "GPUPERF Workstation Tower", formFactor: "Tower", maxGpus: 2, maxSlotWidth: 3, supportsPassive: false, psuW: 1600, heightU: 4, weightKg: 24, basePowerW: 350, cpu: "AMD Ryzen Threadripper 7960X (24C)", ramGb: 128, priceEur: 4200 },
+  { id: "rack-2u", name: "GPUPERF 2U Inference Node", formFactor: "2U Rack", maxGpus: 4, maxSlotWidth: 2, supportsPassive: true, psuW: 2400, heightU: 2, weightKg: 28, basePowerW: 450, cpu: "AMD EPYC 9354 (32C)", ramGb: 256, priceEur: 7900 },
+  { id: "rack-4u", name: "GPUPERF 4U Training Node", formFactor: "4U Rack", maxGpus: 8, maxSlotWidth: 2, supportsPassive: true, psuW: 4800, heightU: 4, weightKg: 52, basePowerW: 700, cpu: "2× AMD EPYC 9454 (48C)", ramGb: 1024, priceEur: 16500 },
 ];
+
+export const GPU_WEIGHT_KG = 1.6; // Durchschnitt je Karte
 
 export const findGpu = (id: string) => GPUS.find((g) => g.id === id);
 export const findChassis = (id: string) => CHASSIS.find((c) => c.id === id);

@@ -17,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="brand">GPU<span>PERF</span></Link>
             <Link href="/katalog">Katalog</Link>
             <Link href="/konfigurator">Konfigurator</Link>
+            <Link href="/rack">Rack-Tetris</Link>
             <Link href="/linux">Linux-Setup</Link>
           </nav>
         </header>

@@ -92,7 +92,9 @@ export default function Configurator() {
             </table>
             <p className="muted">{quote.note}</p>
             <p><button className="btn secondary" onClick={downloadQuote}>Angebot als JSON herunterladen</button>{" "}
-              <a href={`/linux?stack=${r.gpu?.stack}`}>Passendes Linux-Setup →</a></p>
+              <a className="btn secondary" href={`/api/cloud-init?stack=${r.gpu?.stack}&docker=1&monitoring=1&hostname=${r.chassis?.id}-01`}>cloud-init (user-data)</a>{" "}
+              <a href={`/linux?stack=${r.gpu?.stack}`}>Linux-Setup anpassen →</a>{" "}
+              <a href="/rack">Ins Rack einbauen →</a></p>
           </div>
         )}
       </div>
